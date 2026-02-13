@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Special Question ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff0f5;
+            font-family: -apple-system, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        h1 { color: #ff1493; padding: 20px; font-size: 2rem; transition: 0.5s; }
+        .btn-container { position: relative; width: 100%; height: 300px; }
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            touch-action: none; /* Critical for mobile to prevent default tap behavior */
+        }
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+            position: absolute;
+            left: 50%;
+            top: 20%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+        #noBtn {
+            background-color: #cbd5e0;
+            color: #4a5568;
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            transform: translateX(-50%);
+            transition: 0.1s ease;
+        }
+        #message { display: none; color: #d02090; font-size: 1.5rem; padding: 20px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <h1 id="headerText">Will you be my Valentine? ❤️</h1>
+        <div class="btn-container">
+            <button id="yesBtn">YES</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="message">
+        Yay! Best Valentine ever! 🥰 <br><br>
+        Celebrating with a V60 coffee and some badminton? ☕🏸
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContent = document.getElementById('main-content');
+        const message = document.getElementById('message');
+
+        function moveButton(e) {
+            // Prevent the click or touch from doing anything else
+            if(e) e.preventDefault();
+            
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            
+            // Generate coordinates while ensuring the button stays on screen
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transform = 'none';
+        }
+
+        // Trigger movement on every possible interaction
+        noBtn.addEventListener('touchstart', moveButton);
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton);
+
+        // Success logic
+        yesBtn.addEventListener('click', () => {
+            mainContent.style.display = 'none';
+            message.style.display = 'block';
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff69b4', '#ff1493', '#ffffff']
+            });
+        });
+    </script>
+</body>
+</html>
